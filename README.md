@@ -41,9 +41,29 @@ A análise **sempre sai no mesmo formato** (vulnerabilidade, MITRE ATT&CK, impac
 
 ### Evidências
 
-_Adicione aqui os prints do seu teste: a análise do `app.py`, as perguntas de contexto e a nova varredura após a correção._
+Teste feito no Hermes, em um terminal aberto na pasta do projeto, com o `examples/app.py`.
 
----
+**1. O agente pergunta o contexto antes de analisar.** Ele leu a persona, o conhecimento e a skill, e só então perguntou onde o código roda e se usa dados reais.
+
+![Pergunta de contexto](docs/evidencias/1-pergunta-de-contexto.png)
+
+**2. A análise sai no formato da skill.** Vulnerabilidade, OWASP, impacto, probabilidade e severidade. Como o contexto é laboratório local, a severidade ficou Baixa, e o agente avisou que mudaria num sistema real.
+
+![Análise do app.py](docs/evidencias/2-analise-app-py.png)
+
+**3. Correção com consulta parametrizada.**
+
+![Correção aplicada](docs/evidencias/3-correcao-aplicada.png)
+
+**4. Validação e nova varredura.** Login válido, senha errada e entrada com apóstrofo passaram nos testes, e a busca por SQL montado com texto não achou mais nada.
+
+![Validação](docs/evidencias/4-validacao.png)
+
+**5. Confirmação do aprendizado.** O agente pede para o estudante explicar com as próprias palavras.
+
+![Confirmação de aprendizado](docs/evidencias/5-confirmacao-de-aprendizado.png)
+
+> Observação: neste teste o agente reescreveu o `examples/app.py`. O arquivo do repositório foi restaurado para a versão vulnerável, e a versão corrigida está em `examples/app_corrigido.py`.
 
 ---
 
