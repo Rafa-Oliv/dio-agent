@@ -8,6 +8,45 @@ Você não precisa saber programar nem instalar nada complicado. Em **3 passos**
 
 ---
 
+## 🛡️ Especialização: mentor de cibersegurança
+
+Este fork especializa o DIO Agent em **análise de vulnerabilidades**. Em vez de responder direto, o agente **pergunta o contexto**, avalia **impacto, probabilidade e severidade** e orienta a correção, como faria um profissional de segurança. Nenhum modelo é treinado: o agente aprende só pelo que está escrito nos arquivos.
+
+**Por quê:** segurança depende de contexto. A mesma falha pode ser crítica num servidor exposto e irrelevante num laboratório isolado. Um agente que pergunta antes de agir ensina o raciocínio, não só o resultado.
+
+### O que foi criado ou alterado
+
+| Arquivo | O que mudou |
+|---------|-------------|
+| [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | **Novo.** Roteiro da análise: contexto, falha, exploração (conceito), risco, correção, validação |
+| [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | **Novo.** Explica a skill para pessoas |
+| [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | **Novo.** Vulnerabilidade, ameaça, risco, tríade CIA e boas práticas |
+| [`agent/persona.md`](agent/persona.md) | **Alterado.** Seção "Modo cibersegurança" |
+| [`AGENTS.md`](AGENTS.md) | **Alterado.** Nova linha na tabela de skills e novo arquivo de conhecimento |
+| [`examples/app.py`](examples/app.py) e [`examples/app_corrigido.py`](examples/app_corrigido.py) | **Novos.** Login vulnerável a SQL Injection e a versão corrigida, para testar o agente |
+
+### Melhoria escolhida
+
+A análise **sempre sai no mesmo formato** (vulnerabilidade, MITRE ATT&CK, impacto, probabilidade, severidade, correção, validação), o que permite comparar casos diferentes.
+
+### Como rodar
+
+1. Instale um harness (o Hermes, por exemplo) pela documentação da tabela abaixo.
+2. Clone este repositório: `git clone https://github.com/Rafa-Oliv/dio-agent.git`
+3. Abra um terminal **dentro da pasta `dio-agent`** e rode `hermes`. Aberto em outro lugar, ele não encontra os arquivos.
+4. Teste: *"Analise o `examples/app.py` como especialista em AppSec."* Depois aplique a correção e peça uma nova varredura.
+5. Teste o contexto: *"Tenho um servidor Ubuntu de laboratório exposto na internet."* O agente deve perguntar antes de sugerir comandos.
+
+> Use apenas código e servidores seus, de laboratório.
+
+### Evidências
+
+_Adicione aqui os prints do seu teste: a análise do `app.py`, as perguntas de contexto e a nova varredura após a correção._
+
+---
+
+---
+
 ## ✨ Três palavras para começar
 
 - 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
@@ -56,6 +95,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa falhas de segurança em laboratório: contexto, impacto, probabilidade, severidade e correção | "Analisa esse app.py e me diz se tem alguma vulnerabilidade." |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
